@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Curso Gilead — Livro de Gênesis (Bereshit) e Literatura Judaica</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne base palette (Prussian midnight & warm parchment) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #b4c0d4;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #243658;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.09);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.14), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 16%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 2. Translucent library glass tokens (permits Jewish library backdrop clarity + legibility) */
+      --glass-panel: rgba(11, 20, 36, 0.78);
+      --glass-panel-strong: rgba(14, 24, 44, 0.86);
+      --glass-well: rgba(8, 14, 26, 0.80);
+      --glass-hover: rgba(23, 36, 60, 0.88);
+      --scrim-balanced: linear-gradient(180deg, rgba(10, 16, 29, 0.42) 0%, rgba(10, 16, 29, 0.54) 55%, rgba(10, 16, 29, 0.68) 100%);
+      --scrim-vivid: linear-gradient(180deg, rgba(10, 16, 29, 0.22) 0%, rgba(10, 16, 29, 0.34) 55%, rgba(10, 16, 29, 0.46) 100%);
+      --scrim-focus: linear-gradient(180deg, rgba(10, 16, 29, 0.64) 0%, rgba(10, 16, 29, 0.76) 55%, rgba(10, 16, 29, 0.86) 100%);
+      --glass-sheen: linear-gradient(130deg, rgba(124, 196, 232, 0.09) 0%, rgba(242, 236, 225, 0.02) 45%, rgba(223, 170, 91, 0.07) 100%);
+      --backdrop-shadow: 0 12px 34px rgba(4, 8, 16, 0.55);
+
+      /* 3. Shared semantic, focus, scale, spacing, and motion tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      --display-size: clamp(2.25rem, 1.4rem + 3.1vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Fixed real-time rendered Jewish sacred library backdrop */
+    .library-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    #library-backdrop-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0.92;
+      filter: contrast(1.06) brightness(1.06) saturate(0.95);
+      transition: opacity var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out);
+    }
+
+    .library-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-balanced);
+      transition: background var(--dur-long) var(--ease-out);
+    }
+
+    body[data-library-mode="vivid"] #library-backdrop-canvas {
+      opacity: 1;
+      filter: contrast(1.1) brightness(1.15) saturate(1.02);
+    }
+    body[data-library-mode="vivid"] .library-scrim {
+      background: var(--scrim-vivid);
+    }
+    body[data-library-mode="focus"] #library-backdrop-canvas {
+      opacity: 0.65;
+      filter: contrast(1.02) brightness(0.88) blur(1.5px);
+    }
+    body[data-library-mode="focus"] .library-scrim {
+      background: var(--scrim-focus);
+    }
+
+    /* Main foreground container */
+    .site-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .muted-prose {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .hebrew-inline {
+      font-family: Georgia, 'Times New Roman', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Translucent nocturnal glass panels */
+    .panel {
+      background-color: var(--glass-panel);
+      background-image: var(--glass-sheen);
+      backdrop-filter: blur(8px) saturate(1.1);
+      -webkit-backdrop-filter: blur(8px) saturate(1.1);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight), var(--backdrop-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-strong {
+      background-color: var(--glass-panel-strong);
+      background-image: var(--brass-glow);
+      backdrop-filter: blur(10px) saturate(1.12);
+      -webkit-backdrop-filter: blur(10px) saturate(1.12);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight), var(--backdrop-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .observation-well {
+      background: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Masthead & Brand */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--glass-panel-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight), var(--backdrop-shadow);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-logo-wrap {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: var(--glass-well);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.05;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .brand-tagline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--glass-hover);
+      border-color: var(--outline);
+      color: var(--tertiary);
+    }
+
+    .lighting-control {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .lighting-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lighting-btn:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+    .lighting-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      border: var(--hairline-strong);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--brass-tint);
+    }
+
+    .btn-secondary {
+      background-color: var(--glass-well);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--glass-hover);
+      color: var(--tertiary);
+    }
+
+    .btn-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--glass-well);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-chip:hover {
+      background-color: var(--glass-hover);
+      color: var(--on-surface);
+    }
+    .btn-chip.is-active {
+      background-color: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 38%, transparent);
+    }
+
+    /* Hero & Technical Translation Callout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .verse-banner {
+      background: var(--glass-well);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: inset 0 0 32px rgba(223, 170, 91, 0.06);
+    }
+
+    .hebrew-verse {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      line-height: 1.45;
+      direction: rtl;
+      text-align: right;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .hebrew-token {
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .hebrew-token:hover,
+    .hebrew-token.is-active {
+      background-color: var(--brass-tint);
+      color: var(--primary);
+    }
+
+    .featured-translation {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+      line-height: 1.38;
+      color: var(--on-primary-container);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .lexical-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .lexical-detail {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--glass-panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight), var(--backdrop-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* 50-Chapter Architecture Explorer */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .arcs-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chapter-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .chapter-matrix {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .chapter-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--glass-well);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .chapter-cell::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: var(--rounded-full);
+    }
+    .chapter-cell[data-arc="primeva"]::after { background-color: var(--data-1); }
+    .chapter-cell[data-arc="patriarcas"]::after { background-color: var(--data-2); }
+    .chapter-cell[data-arc="jose"]::after { background-color: var(--data-3); }
+
+    .chapter-cell:hover {
+      background-color: var(--glass-hover);
+      transform: translateY(-1px);
+    }
+    .chapter-cell.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      box-shadow: 0 0 0 2px var(--brass-tint);
+    }
+    .chapter-cell.is-selected::after { background-color: var(--on-primary); }
+
+    /* Parashot Explorer */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .notes-area {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--glass-well);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .notes-area {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .parashot-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .parashah-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .parashah-card {
+      text-align: left;
+      font-family: inherit;
+      background-color: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .parashah-card:hover {
+      background-color: var(--glass-hover);
+    }
+    .parashah-card.is-active {
+      background-color: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .parashah-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .parashah-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .parashah-dossier {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Mefarshim (Classical Commentators) */
+    .commentator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .commentator-card {
+      text-align: left;
+      font-family: inherit;
+      color: var(--on-surface);
+      background-color: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .commentator-card:hover {
+      background-color: var(--glass-hover);
+    }
+    .commentator-card.is-active {
+      background-color: var(--surface-container-high);
+      box-shadow: inset 0 0 0 1px var(--primary), inset 0 3px 0 0 var(--primary);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--glass-well);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background-color: var(--surface-container);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Bereshit Rabbah */
+    .midrash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .midrash-card {
+      background-color: var(--glass-well);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    /* Export Studio */
+    .export-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .checkbox-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background-color: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--glass-well);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .status-banner.is-success {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--positive);
+      background-color: var(--mint-tint);
+    }
+    .status-banner.is-error {
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--error);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sources Footer */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .source-item {
+      background-color: var(--glass-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive container & mobile rules */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .chapter-layout,
+      .parashot-split,
+      .export-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .panel, .panel-strong {
+        padding: var(--space-md);
+      }
+      .chapter-matrix {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-library-mode="balanced">
+
+  <!-- Real-time architectural Jewish sacred library canvas backdrop -->
+  <div class="library-stage" aria-hidden="true">
+    <canvas id="library-backdrop-canvas"></canvas>
+    <div class="library-scrim"></div>
+  </div>
+
+  <div class="site-shell">
+    <div class="page-grid">
+
+      <!-- Masthead with Curso Gilead Brand & Logo -->
+      <header class="masthead">
+        <div class="brand-lockup">
+          <div class="brand-logo-wrap">
+            <!-- Curso Gilead Emblem SVG -->
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="4" stroke="#dfaa5b" stroke-width="1.4"/>
+              <path d="M9 28.5C12.5 26.2 16.5 26.2 20 28.5C23.5 26.2 27.5 26.2 31 28.5V12.5C27.5 10.2 23.5 10.2 20 12.5C16.5 10.2 12.5 10.2 9 12.5V28.5Z" stroke="#f2ece1" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M20 12.5V28.5" stroke="#dfaa5b" stroke-width="1.4"/>
+              <circle cx="20" cy="8.5" r="2" fill="#dfaa5b"/>
+              <path d="M13 17H17.2M13 21H17.2M22.8 17H27M22.8 21H27" stroke="#7cc4e8" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Curso Gilead</div>
+            <div class="brand-tagline">Torá · Bereshit &amp; Literatura Judaica</div>
+          </div>
+        </div>
+
+        <div class="masthead-controls">
+          <nav class="nav-strip" aria-label="Navegação pelas seções">
+            <a class="nav-link" href="#estrutura">50 Capítulos</a>
+            <a class="nav-link" href="#parashot">12 Parashot</a>
+            <a class="nav-link" href="#mefarshim">Mefarshim</a>
+            <a class="nav-link" href="#midrash">Bereshit Rabbah</a>
+            <a class="nav-link" href="#exportar">Resumo &amp; Download</a>
+          </nav>
+
+          <div class="lighting-control" role="group" aria-label="Claridade da biblioteca ao fundo">
+            <button type="button" class="lighting-btn is-active" id="mode-balanced" onclick="setLibraryMode('balanced')">Equilibrada</button>
+            <button type="button" class="lighting-btn" id="mode-vivid" onclick="setLibraryMode('vivid')">Estantes Nítidas</button>
+            <button type="button" class="lighting-btn" id="mode-focus" onclick="setLibraryMode('focus')">Foco Leitura</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Section 1: Hero & Featured Technical Translation of Genesis 1:1 -->
+      <section class="panel-strong">
+        <div class="hero-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="badge badge-brass">Sefer Bereshit · ספר בראשית</span>
+              <h1 class="hero-title" style="margin-top: var(--space-sm);">
+                Livro de Gênesis: <em>No Princípio</em> da Tradição Judaica
+              </h1>
+              <div class="deck-brass">
+                50 Capítulos · 12 Parashot Semanais · Exegese Clássica &amp; Midrash Bereshit Rabbah
+              </div>
+            </div>
+
+            <p class="prose">
+              Primeiro livro da Torá, conhecido em hebraico como <strong>Bereshit</strong> (<span class="hebrew-inline" lang="he" dir="rtl">בְּרֵאשִׁית</span>, “No princípio”) em referência à sua palavra inaugural e em português como <strong>Gênesis</strong> (do grego para “origem”). Segundo a Sefaria, é o único livro do Pentateuco composto quase inteiramente por narrativas, contendo apenas três leis explícitas — conduzindo o leitor da cosmogonia primeva à formação da família da aliança no Egito.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="coord-label">Extensão</span>
+                <span class="kpi-value">50</span>
+                <span class="muted-prose">Capítulos em 2 grandes blocos temáticos</span>
+              </div>
+              <div class="kpi-card">
+                <span class="coord-label">Ciclo Litúrgico</span>
+                <span class="kpi-value">12</span>
+                <span class="muted-prose">Parashot semanais de Bereshit a Vayechi</span>
+              </div>
+              <div class="kpi-card">
+                <span class="coord-label">Halachá Explícita</span>
+                <span class="kpi-value">3</span>
+                <span class="muted-prose">Leis explícitas em livro quase todo narrativo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlighted Technical Translation Card -->
+          <aside class="verse-banner" aria-label="Tradução técnica em destaque de Gênesis 1:1">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="coord-label">Gênesis 1:1 · Tradução Técnica em Destaque</span>
+              <span class="badge">Leitura Analítica</span>
+            </div>
+
+            <div class="hebrew-verse" lang="he" dir="rtl" aria-label="Texto hebraico de Gênesis 1:1">
+              <span class="hebrew-token is-active" id="heb-bereshit" onclick="selectLexicalTerm('bereshit')">בְּרֵאשִׁית</span>
+              <span class="hebrew-token" id="heb-bara" onclick="selectLexicalTerm('bara')">בָּרָא</span>
+              <span class="hebrew-token" id="heb-elohim" onclick="selectLexicalTerm('elohim')">אֱלֹהִים</span>
+              <span class="hebrew-token" id="heb-shamayim" onclick="selectLexicalTerm('shamayim')">אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ</span>
+            </div>
+
+            <blockquote style="margin: 0; padding: var(--space-md); background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded);">
+              <p class="featured-translation" id="exact-technical-translation">
+                "A Mente Eterna [Bereshit] emanou [Bará] os Elohim [planetas] os Céus e a Terra [Mente e Corpo]."
+              </p>
+            </blockquote>
+
+            <div class="lexical-chips" role="group" aria-label="Inspeção léxica de Gênesis 1:1">
+              <button type="button" class="btn-chip is-active" id="lex-btn-bereshit" onclick="selectLexicalTerm('bereshit')">Bereshit</button>
+              <button type="button" class="btn-chip" id="lex-btn-bara" onclick="selectLexicalTerm('bara')">Bará</button>
+              <button type="button" class="btn-chip" id="lex-btn-elohim" onclick="selectLexicalTerm('elohim')">Elohim</button>
+              <button type="button" class="btn-chip" id="lex-btn-shamayim" onclick="selectLexicalTerm('shamayim')">Céus e Terra</button>
+            </div>
+
+            <div class="lexical-detail" id="lexical-detail-box">
+              <div class="coord-label" id="lex-title">Termo: Bereshit (בְּרֵאשִׁית)</div>
+              <p class="muted-prose" id="lex-body" style="font-size: 0.94rem;">
+                Na leitura técnica destacada pelo Curso Gilead, aponta para “A Mente Eterna”. Na exegese clássica, o Midrash Bereshit Rabbah 1:1 identifica reshit com a própria Torá (Provérbios 8:22), enquanto Rashi analisa sua construção gramatical inicial com bara.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 2: 50-Chapter Architecture -->
+      <section id="estrutura" class="panel reveal-section">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">Arquitetura do Texto · Gênesis 1–50</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">
+              Da História Primeva ao Egito: os 50 Capítulos em Três Ciclos
+            </h2>
+          </div>
+          <div class="arcs-legend">
+            <span class="badge badge-brass">Gn 1–11 · História Primeva</span>
+            <span class="badge">Gn 12–36 · Patriarcas e Matriarcas</span>
+            <span class="badge badge-mint">Gn 37–50 · Ciclo de José</span>
+          </div>
+        </div>
+
+        <div class="chapter-layout">
+          <div style="display: grid; gap: var(--space-md);">
+            <p class="muted-prose">
+              Selecione qualquer capítulo de <strong>1 a 50</strong> no mapa abaixo para inspecionar a que ciclo narrativo e a qual porção semanal (<em>parashah</em>) ele pertence.
+            </p>
+            <div class="chapter-matrix" id="chapter-matrix" role="grid" aria-label="Mapa interativo dos 50 capítulos de Gênesis">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="observation-well" id="chapter-inspector" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="coord-label" id="chap-arc-label">História Primeva (Gn 1–11)</span>
+              <span class="badge badge-brass" id="chap-parashah-badge">Parashat Bereshit</span>
+            </div>
+            <h3 id="chap-heading" style="font-size: 1.5rem;">Capítulo 1 — Criação em Sete Fases</h3>
+            <p class="muted-prose" id="chap-summary">
+              Abertura da Torá com o relato da Criação, luz e ordenação do cosmos. Rashi observa em Gn 1:1 que a ordem dos versículos não estabelece necessariamente cronologia estrita e destaca a união entre Justiça (Elohim) e Misericórdia.
+            </p>
+            <div style="padding-top: var(--space-sm); border-top: var(--hairline); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="coord-label" id="chap-span-label">Intervalo da Parashah: Gn 1:1–6:8</span>
+              <button type="button" class="btn btn-secondary" onclick="jumpToParashahFromChapter()">
+                <i data-lucide="book-open" style="width: 16px; height: 16px;"></i>
+                Abrir na Parashah
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 12 Weekly Parashot -->
+      <section id="parashot" class="panel reveal-section">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">Ciclo Anual de Leitura · 12 Porções</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">
+              As 12 Parashot Semanais: de Bereshit a Vayechi
+            </h2>
+          </div>
+          <span class="badge badge-brass" id="selected-count-badge">3 parashot no resumo</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="parashah-search">Filtrar por nome, episódio ou capítulo (1–50)</label>
+            <input type="text" id="parashah-search" class="text-input" placeholder="Ex.: Dilúvio, Abraão, Betel, José, 28..." oninput="filterParashot()">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Recorte Narrativo</span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="group" aria-label="Filtrar parashot por ciclo">
+              <button type="button" class="btn-chip is-active" id="arc-filter-all" onclick="setArcFilter('all')">Todas (12)</button>
+              <button type="button" class="btn-chip" id="arc-filter-primeva" onclick="setArcFilter('primeva')">Primeva (2)</button>
+              <button type="button" class="btn-chip" id="arc-filter-patriarcas" onclick="setArcFilter('patriarcas')">Patriarcas (6)</button>
+              <button type="button" class="btn-chip" id="arc-filter-jose" onclick="setArcFilter('jose')">José (4)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="parashot-split">
+          <div class="parashah-list" id="parashah-list" aria-label="Lista das 12 parashot">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <aside class="observation-well parashah-dossier" id="parashah-dossier" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="coord-label" id="dossier-cycle">Ciclo: História Primeva</span>
+              <span class="badge" id="dossier-ref">Gn 1:1–6:8</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); flex-wrap: wrap;">
+              <h3 id="dossier-title" style="font-size: 1.75rem;">1. Bereshit</h3>
+              <span class="hebrew-inline" id="dossier-hebrew" lang="he" dir="rtl" style="font-size: 1.5rem;">בְּרֵאשִׁית</span>
+            </div>
+            <p class="prose" id="dossier-summary">
+              Criação em sete fases, Adão e Eva, Jardim do Éden, Caim e Abel e gerações até Noé.
+            </p>
+            <div style="padding: var(--space-md); background: var(--surface-container); border: var(--hairline); border-radius: var(--rounded); display: grid; gap: var(--space-xs);">
+              <span class="coord-label">Referência na Exegese &amp; Midrash</span>
+              <p class="muted-prose" id="dossier-exegesis" style="font-size: 0.94rem;">
+                Rashi abre em Gn 1:1 com a questão de Rabi Yitzchak (por que começar pela Criação e não por Êxodo 12:2). Bereshit Rabbah 1:1 identifica reshit com a Torá (Provérbios 8:22).
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; justify-content: space-between;">
+              <button type="button" class="btn btn-primary" id="toggle-bookmark-btn" onclick="toggleCurrentParashahBookmark()">
+                <i data-lucide="bookmark-check" style="width: 16px; height: 16px;"></i>
+                <span id="bookmark-btn-label">Incluída no Resumo</span>
+              </button>
+              <span class="muted-prose" style="font-size: 0.86rem;">As porções marcadas integram o download abaixo.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 4: Classical Commentators (Mefarshim) -->
+      <section id="mefarshim" class="panel reveal-section">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">Exegese Clássica · Mefarshim</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">
+              Rashi, Ramban, Rashbam e os Tosafistas diante de Gênesis
+            </h2>
+          </div>
+          <span class="badge">Tradição Comentadora Medieval</span>
+        </div>
+
+        <div class="commentator-grid" role="group" aria-label="Selecionar comentarista clássico">
+          <button type="button" class="commentator-card is-active" id="comm-btn-rashi" onclick="selectCommentator('rashi')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="coord-label">Século XI · França</span>
+              <span class="badge badge-brass">1040–1105</span>
+            </div>
+            <h3 style="font-size: 1.45rem;">Rashi (Rabbi Shlomo Yitzchaki)</h3>
+            <p class="muted-prose" style="font-size: 0.94rem;">
+              Abre Gn 1:1 com a questão de Rabi Yitzchak sobre Êxodo 12:2, analisa a gramática de Bereshit bara e une Justiça (Elohim) e Misericórdia.
+            </p>
+          </button>
+
+          <button type="button" class="commentator-card" id="comm-btn-ramban" onclick="selectCommentator('ramban')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="coord-label">Século XIII · Espanha</span>
+              <span class="badge">1194–1270</span>
+            </div>
+            <h3 style="font-size: 1.45rem;">Ramban (Nacmanides)</h3>
+            <p class="muted-prose" style="font-size: 0.94rem;">
+              Examina questões filosóficas e textuais profundas, a natureza da criação, o arco-íris pós-Dilúvio e dialoga com a tradição midráshica.
+            </p>
+          </button>
+
+          <button type="button" class="commentator-card" id="comm-btn-rashbam" onclick="selectCommentator('rashbam')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="coord-label">Século XII · França</span>
+              <span class="badge badge-mint">Peshat</span>
+            </div>
+            <h3 style="font-size: 1.45rem;">Rashbam (R. Samuel ben Meir)</h3>
+            <p class="muted-prose" style="font-size: 0.94rem;">
+              Foco rigoroso no peshat (sentido literal e gramatical), analisando as diferenças entre o hebraico bíblico e o hebraico rabínico.
+            </p>
+          </button>
+
+          <button type="button" class="commentator-card" id="comm-btn-tosafistas" onclick="selectCommentator('tosafistas')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="coord-label">Séculos XII–XIII · Europa</span>
+              <span class="badge">Da'at Zekenim</span>
+            </div>
+            <h3 style="font-size: 1.45rem;">Tosafistas (Da'at Zekenim)</h3>
+            <p class="muted-prose" style="font-size: 0.94rem;">
+              Compilação de sábios tosafistas que aprofundam questões textuais e harmonizações sobre as narrativas de Bereshit.
+            </p>
+          </button>
+        </div>
+
+        <div class="observation-well" id="commentator-detail" style="margin-bottom: var(--space-lg); display: grid; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="coord-label" id="comm-detail-meta">Rashi · Rabbi Shlomo Yitzchaki (1040–1105, França)</span>
+            <span class="badge badge-brass" id="comm-detail-focus">Ênfase: Peshat + Derash selecionado</span>
+          </div>
+          <h3 id="comm-detail-heading" style="font-size: 1.5rem;">Por que a Torá começa pela Criação e não por Êxodo 12:2?</h3>
+          <p class="prose" id="comm-detail-body">
+            Em Gênesis 1:1, Rashi cita Rabi Yitzchak ao questionar por que um livro de leis inicia com a Criação em vez do primeiro mandamento dado a Israel (Êxodo 12:2). Argumenta também que a ordem dos versículos de Gênesis 1 não estabelece necessariamente uma cronologia estrita dos atos da Criação, ressalta o atributo da Justiça estrita associado ao nome Elohim (posteriormente unido ao da Misericórdia) e recorre a Bereshit Rabbah 45:1 em Gn 16:1 para comentar a origem de Hagar.
+          </p>
+        </div>
+
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Comentarista</th>
+                <th>Época &amp; Origem</th>
+                <th>Eixo Exegético</th>
+                <th>Contribuição em Bereshit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rashi</strong></td>
+                <td>1040–1105 · França</td>
+                <td>Gramática + síntese midráshica</td>
+                <td>Questão de Rabi Yitzchak (Gn 1:1); cronologia não-estrita; Justiça (Elohim) e Misericórdia; uso de GnR 45:1 em Gn 16:1.</td>
+              </tr>
+              <tr>
+                <td><strong>Ramban</strong></td>
+                <td>1194–1270 · Espanha</td>
+                <td>Filosofia, texto e diálogo midráshico</td>
+                <td>Natureza da criação, significado do arco-íris pós-Dilúvio e leitura teológica das narrativas patriarcais.</td>
+              </tr>
+              <tr>
+                <td><strong>Rashbam</strong></td>
+                <td>Século XII · França</td>
+                <td>Peshat (sentido literal)</td>
+                <td>Distinção linguística entre hebraico bíblico e rabínico e leitura histórico-contextual da narrativa.</td>
+              </tr>
+              <tr>
+                <td><strong>Tosafistas</strong></td>
+                <td>Da'at Zekenim</td>
+                <td>Debate analítico clássico</td>
+                <td>Comentários colecionados sobre passagens complexas do Pentateuco em diálogo com Rashi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 5: Bereshit Rabbah Midrash -->
+      <section id="midrash" class="panel reveal-section">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">Literatura Midráshica · Terra de Israel (c. 400 EC)</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">
+              Bereshit Rabbah: Interpretação Verso a Verso
+            </h2>
+          </div>
+          <span class="badge badge-mint">Hebraico, Aramaico &amp; Grego</span>
+        </div>
+
+        <p class="prose" style="margin-bottom: var(--space-lg);">
+          Compilado na Terra de Israel entre os séculos IV e V EC (c. 400 EC), <strong>Bereshit Rabbah</strong> (<em>Genesis Rabbah</em>) é o principal midrash clássico sobre o livro de Gênesis. Organizado em <em>parashiyot</em> correspondentes ao texto bíblico, interpreta o livro quase verso a verso e palavra por palavra, extraindo lições éticas, teológicas e cosmológicas.
+        </p>
+
+        <div class="midrash-grid">
+          <article class="midrash-card">
+            <span class="coord-label">Bereshit Rabbah 1:1 · Cosmogonia</span>
+            <h3 style="font-size: 1.35rem;">Reshit como a Torá Precedente à Criação</h3>
+            <p class="muted-prose" style="font-size: 0.95rem;">
+              Relaciona o termo inicial <em>reshit</em> a Provérbios 8:22, ensinando que a Torá serviu de modelo e precedeu a própria estruturação do cosmos.
+            </p>
+          </article>
+
+          <article class="midrash-card">
+            <span class="coord-label">Bereshit Rabbah 39:11 · Aliança</span>
+            <h3 style="font-size: 1.35rem;">O Diálogo da Aliança com Abraão</h3>
+            <p class="muted-prose" style="font-size: 0.95rem;">
+              Aprofunda o chamado de Abraão e a promessa de bênção e descendência como eixo ético-histórico de Gênesis 12 em diante.
+            </p>
+          </article>
+
+          <article class="midrash-card">
+            <span class="coord-label">Bereshit Rabbah 45:7 · Matriarcas</span>
+            <h3 style="font-size: 1.35rem;">As Orações das Matriarcas</h3>
+            <p class="muted-prose" style="font-size: 0.95rem;">
+              Interpreta a esterilidade inicial das matriarcas como expressão do desejo divino de ouvir suas súplicas, destacando seu papel espiritual central na narrativa.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Study Notebook & GitHub Pages HTML5 Blob Export -->
+      <section id="exportar" class="panel-strong reveal-section">
+        <div class="section-head">
+          <div>
+            <span class="coord-label">Caderno do Aluno · Exportação HTML5 (Blob API)</span>
+            <h2 class="section-title" style="margin-top: var(--space-xs);">
+              Montar e Baixar Resumo de Estudo — Curso Gilead
+            </h2>
+          </div>
+          <span class="badge badge-brass">Compatível com GitHub Pages</span>
+        </div>
+
+        <div class="export-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="student-notes">Anotações Pessoais de Estudo (incluídas no arquivo exportado)</label>
+              <textarea id="student-notes" class="notes-area" placeholder="Registre reflexões sobre a tradução técnica de Gn 1:1, as 12 parashot ou comentários de Rashi, Ramban e Rashbam..." oninput="handleNotesInput(this.value)"></textarea>
+            </div>
+
+            <div>
+              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Seções incluídas no download</span>
+              <div class="checkbox-list">
+                <label class="check-item">
+                  <input type="checkbox" id="inc-translation" checked onchange="syncExportPreferences()">
+                  <span>Tradução Técnica (Gn 1:1)</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="inc-structure" checked onchange="syncExportPreferences()">
+                  <span>Estrutura (50 Capítulos)</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="inc-parashot" checked onchange="syncExportPreferences()">
+                  <span>Parashot Selecionadas</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="inc-mefarshim" checked onchange="syncExportPreferences()">
+                  <span>Rashi, Ramban e Rashbam</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="inc-midrash" checked onchange="syncExportPreferences()">
+                  <span>Midrash Bereshit Rabbah</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="coord-label">Geração Direta no Navegador (Blob + &lt;a download&gt;)</span>
+              <p class="muted-prose" style="font-size: 0.94rem; margin-top: var(--space-xs);">
+                Todos os arquivos são gerados localmente em memória via <strong>HTML5 Blob</strong> e baixados diretamente pelo navegador, funcionando sem servidor em qualquer hospedagem estática como o GitHub Pages.
+              </p>
+            </div>
+
+            <div class="export-actions">
+              <button type="button" class="btn btn-primary" onclick="downloadStudySummary('txt')">
+                <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                Baixar Resumo (.txt)
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadStudySummary('md')">
+                <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+                Baixar Markdown (.md)
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadStudySummary('html')">
+                <i data-lucide="file-code" style="width: 16px; height: 16px;"></i>
+                Caderno Imprimível (.html)
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="copyStudySummary()">
+                <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+                Copiar Texto
+              </button>
+            </div>
+
+            <div class="status-banner" id="export-status" role="status" aria-live="polite">
+              Pronto para exportar seu resumo de Bereshit.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Sources Attribution (Plain Text, No Raw [1] Markers, No External Links) -->
+      <footer class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="coord-label">Fontes e Referências da Pesquisa</span>
+            <h2 style="font-size: 1.4rem; margin-top: var(--space-xs);">Base Documental — Curso Gilead</h2>
+          </div>
+          <span class="muted-prose" style="font-size: 0.85rem;">Pesquisa consolidada em 17 de dezembro de 2026</span>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-item">
+            <span class="coord-label">Chabad.org</span>
+            <span class="muted-prose" style="font-size: 0.88rem;">A Summary of the Book of Genesis (Sefer Bereishit); Genesis Chapter 1 with Rashi's Commentary.</span>
+          </div>
+          <div class="source-item">
+            <span class="coord-label">Sefaria</span>
+            <span class="muted-prose" style="font-size: 0.88rem;">Genesis (The Sefaria Library); Bereshit Rabbah; God's Blessing and Promise to Abraham.</span>
+          </div>
+          <div class="source-item">
+            <span class="coord-label">Wikipedia</span>
+            <span class="muted-prose" style="font-size: 0.88rem;">Book of Genesis; Genesis Rabbah; Bereshit (parashah).</span>
+          </div>
+          <div class="source-item">
+            <span class="coord-label">My Jewish Learning &amp; Ensaios</span>
+            <span class="muted-prose" style="font-size: 0.88rem;">Completing Creation (Parashat Bereshit); Rabbi Jonathan Sacks (Covenant &amp; Conversation); Aleph Beta.</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==========================================================================
+       1. DATA MODELS (Backtick literals only to prevent quote/apostrophe bugs)
+       ========================================================================== */
+    const EXACT_TRANSLATION = `"A Mente Eterna [Bereshit] emanou [Bará] os Elohim [planetas] os Céus e a Terra [Mente e Corpo]."`;
+
+    const LEXICAL_TERMS = {
+      bereshit: {
+        title: `Termo: Bereshit (בְּרֵאשִׁית)`,
+        body: `Na leitura técnica destacada pelo Curso Gilead, aponta para “A Mente Eterna”. Na exegese clássica, Bereshit Rabbah 1:1 identifica reshit com a Torá (Provérbios 8:22), enquanto Rashi analisa sua construção gramatical inicial com bara.`
+      },
+      bara: {
+        title: `Termo: Bará (בָּרָא)`,
+        body: `Verbo traduzido tecnicamente aqui como “emanou”, expressando a manifestação criadora originada da Mente Eterna. Rashi observa em Gn 1:1 que a sintaxe de Bereshit bara convida à leitura não estritamente cronológica do relato inaugural.`
+      },
+      elohim: {
+        title: `Termo: Elohim (אֱלֹהִים)`,
+        body: `Na tradução técnica em destaque, corresponde a “os Elohim [planetas]”. Na tradição rabínica clássica citada por Rashi, o nome divino Elohim representa o atributo da Justiça estrita, posteriormente unido ao da Misericórdia.`
+      },
+      shamayim: {
+        title: `Termo: HaShamayim ve'HaAretz (הַשָּׁמַיִם וְאֵת הָאָרֶץ)`,
+        body: `Na formulação técnica do Curso Gilead, “os Céus e a Terra [Mente e Corpo]” sintetizam a dualidade ordenada a partir da emanação inicial.`
+      }
+    };
+
+    const PARASHOT_DATA = [
+      {
+        id: `bereshit`,
+        order: 1,
+        name: `Bereshit`,
+        hebrew: `בְּרֵאשִׁית`,
+        ref: `Gn 1:1–6:8`,
+        startChap: 1,
+        endChap: 6,
+        arc: `primeva`,
+        arcLabel: `História Primeva`,
+        summary: `Criação em sete fases, Adão e Eva, Jardim do Éden, Caim e Abel e as gerações até Noé.`,
+        exegesis: `Rashi abre em Gn 1:1 com a questão de Rabi Yitzchak (por que iniciar pela Criação e não por Êxodo 12:2) e o atributo Elohim. Bereshit Rabbah 1:1 associa reshit à Torá (Pv 8:22).`
+      },
+      {
+        id: `noach`,
+        order: 2,
+        name: `Noach`,
+        hebrew: `נֹחַ`,
+        ref: `Gn 6:9–11:32`,
+        startChap: 6,
+        endChap: 11,
+        arc: `primeva`,
+        arcLabel: `História Primeva`,
+        summary: `O Dilúvio, a preservação da vida na arca, a aliança do arco-íris e a Torre de Babel.`,
+        exegesis: `Ramban analisa em profundidade o significado simbólico e natural do arco-íris como sinal da aliança após o Dilúvio.`
+      },
+      {
+        id: `lech-lecha`,
+        order: 3,
+        name: `Lech-Lecha`,
+        hebrew: `לֶךְ-לְךָ`,
+        ref: `Gn 12:1–17:27`,
+        startChap: 12,
+        endChap: 17,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `Chamado de Abrão, promessa da terra e da descendência, e a aliança da circuncisão (uma das três leis explícitas em Gênesis).`,
+        exegesis: `Bereshit Rabbah 39:11 explora o diálogo sobre a aliança com Abraão; em Gn 16:1, Rashi recorre a Bereshit Rabbah 45:1 ao comentar a origem de Hagar.`
+      },
+      {
+        id: `vayera`,
+        order: 4,
+        name: `Vayera`,
+        hebrew: `וַיֵּרָא`,
+        ref: `Gn 18:1–22:24`,
+        startChap: 18,
+        endChap: 22,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `Hospitalidade de Abraão e Sara, intercessão por Sodoma, nascimento de Isaac e a provação no Monte Moriá.`,
+        exegesis: `Bereshit Rabbah 45:7 destaca a esterilidade inicial das matriarcas como expressão do desejo divino pelas suas orações.`
+      },
+      {
+        id: `chayei-sarah`,
+        order: 5,
+        name: `Chayei Sarah`,
+        hebrew: `חַיֵּי שָׂרָה`,
+        ref: `Gn 23:1–25:18`,
+        startChap: 23,
+        endChap: 25,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `Morte de Sara, compra da Caverna de Macpela em Hebron e a missão para encontrar Rebeca para Isaac.`,
+        exegesis: `Rashbam enfatiza o peshat histórico-contextual nas negociações jurídicas da aquisição de Macpela.`
+      },
+      {
+        id: `toldot`,
+        order: 6,
+        name: `Toldot`,
+        hebrew: `תּוֹלְדֹת`,
+        ref: `Gn 25:19–28:9`,
+        startChap: 25,
+        endChap: 28,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `História de Isaac e Rebeca, nascimento dos gêmeos Esaú e Jacó, disputa pela primogenitura e bênçãos patriarcais.`,
+        exegesis: `Os comentaristas clássicos (Rashi, Ramban e Rashbam) debatem a intenção de Rebeca e Isaac diante da continuidade da aliança.`
+      },
+      {
+        id: `vayetzei`,
+        order: 7,
+        name: `Vayetzei`,
+        hebrew: `וַיֵּצֵא`,
+        ref: `Gn 28:10–32:3`,
+        startChap: 28,
+        endChap: 32,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `O sonho da escada de Jacó em Betel, a jornada em Harã junto a Labão e o casamento com Lia e Raquel.`,
+        exegesis: `A literatura midráshica e Rashi analisam a visão dos anjos subindo e descendo na escada de Betel como símbolo da guarda na Terra de Israel e no exílio.`
+      },
+      {
+        id: `vayishlach`,
+        order: 8,
+        name: `Vayishlach`,
+        hebrew: `וַיִּשְׁלַח`,
+        ref: `Gn 32:4–36:43`,
+        startChap: 32,
+        endChap: 36,
+        arc: `patriarcas`,
+        arcLabel: `Ciclo dos Patriarcas e Matriarcas`,
+        summary: `Reencontro de Jacó com Esaú, luta noturna e a mudança do nome de Jacó para Israel.`,
+        exegesis: `Ramban lê o enfrentamento de Jacó com o emissário como prefiguração histórica dos encontros futuros de sua descendência.`
+      },
+      {
+        id: `vayeshev`,
+        order: 9,
+        name: `Vayeshev`,
+        hebrew: `וַיֵּשֶׁב`,
+        ref: `Gn 37:1–40:23`,
+        startChap: 37,
+        endChap: 40,
+        arc: `jose`,
+        arcLabel: `Ciclo de José no Egito`,
+        summary: `Os sonhos de José, a venda pelos irmãos, a narrativa de Judá e Tamar, e a prisão no Egito.`,
+        exegesis: `Rashbam ilumina a estrutura literária e os diálogos do ciclo de José através do sentido literal e da precisão linguística do hebraico bíblico.`
+      },
+      {
+        id: `miketz`,
+        order: 10,
+        name: `Miketz`,
+        hebrew: `מִקֵּץ`,
+        ref: `Gn 41:1–44:17`,
+        startChap: 41,
+        endChap: 44,
+        arc: `jose`,
+        arcLabel: `Ciclo de José no Egito`,
+        summary: `Interpretação dos sonhos do Faraó, ascensão de José à administração do Egito e a vinda dos irmãos em busca de trigo.`,
+        exegesis: `Os Tosafistas (Da'at Zekenim) e Rashi examinam os motivos pelos quais José testou seus irmãos antes de revelar sua identidade.`
+      },
+      {
+        id: `vayigash`,
+        order: 11,
+        name: `Vayigash`,
+        hebrew: `וַיִּגַּשׁ`,
+        ref: `Gn 44:18–47:27`,
+        startChap: 44,
+        endChap: 47,
+        arc: `jose`,
+        arcLabel: `Ciclo de José no Egito`,
+        summary: `A aproximação de Judá em defesa de Benjamim, a revelação de José aos irmãos (“Eu sou José”) e a chegada de Jacó ao Egito.`,
+        exegesis: `Ponto culminante da reconciliação familiar; Rashi e Ramban analisam a responsabilidade moral assumida por Judá.`
+      },
+      {
+        id: `vayechi`,
+        order: 12,
+        name: `Vayechi`,
+        hebrew: `וַיְחִי`,
+        ref: `Gn 47:28–50:26`,
+        startChap: 47,
+        endChap: 50,
+        arc: `jose`,
+        arcLabel: `Ciclo de José no Egito`,
+        summary: `Bênçãos finais de Jacó às doze tribos, sepultamento em Hebron e encerramento do Livro de Gênesis no Egito.`,
+        exegesis: `Conclui o livro quase integralmente narrativo preparando a transição histórica para o Êxodo.`
+      }
+    ];
+
+    const COMMENTATORS_DATA = {
+      rashi: {
+        meta: `Rashi · Rabbi Shlomo Yitzchaki (1040–1105, França)`,
+        focus: `Ênfase: Peshat + Midrash selecionado`,
+        heading: `Por que a Torá começa pela Criação e não por Êxodo 12:2?`,
+        body: `Em Gênesis 1:1, Rashi cita Rabi Yitzchak ao questionar por que um livro de leis inicia com a Criação em vez do primeiro mandamento dado a Israel (Êxodo 12:2). Argumenta também que a ordem dos versículos de Gênesis 1 não estabelece necessariamente uma cronologia estrita dos atos da Criação, ressalta o atributo da Justiça estrita associado ao nome Elohim (posteriormente unido ao da Misericórdia) e recorre a Bereshit Rabbah 45:1 em Gn 16:1 para comentar a origem de Hagar.`
+      },
+      ramban: {
+        meta: `Ramban · Nachmanides / Nacmanides (1194–1270, Espanha)`,
+        focus: `Ênfase: Filosofia, exegese textual e diálogo midráshico`,
+        heading: `A natureza da Criação e os sinais da Aliança`,
+        body: `Comentarista espanhol do século XIII que investiga questões filosóficas e textuais profundas em Gênesis, incluindo a natureza da criação ex nihilo, o significado do arco-íris após o Dilúvio e o diálogo constante — por vezes crítico — com a tradição midráshica e com Rashi.`
+      },
+      rashbam: {
+        meta: `Rashbam · Rabbi Samuel ben Meir (Século XII, França)`,
+        focus: `Ênfase: Peshat rigoroso e filologia hebraica`,
+        heading: `Sentido literal e distinção entre hebraico bíblico e rabínico`,
+        body: `Neto de Rashi, Rashbam destaca-se pela atenção meticulosa às diferenças entre o hebraico bíblico e o hebraico rabínico e pela leitura histórico-contextual (peshat), buscando o sentido direto e gramatical do texto.`
+      },
+      tosafistas: {
+        meta: `Tosafistas · Da'at Zekenim (Séculos XII–XIII, Europa)`,
+        focus: `Ênfase: Análise dialética e harmonização`,
+        heading: `Questões textuais dos sábios Tosafistas sobre Bereshit`,
+        body: `Tradição exegética preservada em coletâneas como Da'at Zekenim, na qual os discípulos e continuadores de Rashi examinam dificuldades gramaticais e narrativas ao longo dos 50 capítulos de Gênesis.`
+      }
+    };
+
+    const CHAPTER_SUMMARIES = {
+      1: `Criação em sete fases, luz e ordenação do cosmos. Inclui a tradução técnica destacada de Gn 1:1 e a abertura clássica de Rashi.`,
+      2: `Conclusão da Criação, Jardim do Éden, formação de Adão e Eva e união dos nomes divinos.`,
+      3: `A árvore do conhecimento, diálogo no Jardim e saída do Éden.`,
+      4: `Caim e Abel, primeira oferta e genealogia primitiva.`,
+      5: `Gerações de Adão até Noé.`,
+      6: `Corrupção da geração e preparação da arca (Parashat Bereshit encerra em 6:8; Noach inicia em 6:9).`,
+      7: `Águas do Dilúvio sobre a terra e preservação na arca.`,
+      8: `Recuo das águas, envio do corvo e da pomba, saída da arca.`,
+      9: `Aliança pós-Dilúvio e o sinal do arco-íris (tema analisado por Ramban).`,
+      10: `Tábua das nações descendentes de Noé.`,
+      11: `Torre de Babel, dispersão das línguas e linhagem até Abrão.`,
+      12: `Chamado de Abrão em Lech-Lecha: promessa da terra e da bênção.`,
+      16: `Sarai, Abrão e Hagar — onde Rashi cita Bereshit Rabbah 45:1 sobre a origem de Hagar.`,
+      17: `Aliança da circuncisão e novos nomes: Abraão e Sara.`,
+      18: `Hospitalidade em Vayera e intercessão pelas cidades da planície.`,
+      22: `Provação da ligação de Isaac no Monte Moriá.`,
+      23: `Morte de Sara e aquisição da Caverna de Macpela em Hebron (Chayei Sarah).`,
+      25: `Descendência e nascimento de Esaú e Jacó (Toldot começa em 25:19).`,
+      28: `Sonho da escada de Jacó em Betel (Vayetzei inicia em 28:10).`,
+      29: `Chegada a Harã e casamento com Lia e Raquel.`,
+      32: `Preparação de Jacó e luta noturna (Vayishlach inicia em 32:4; mudança de nome para Israel).`,
+      37: `Início do Ciclo de José (Vayeshev): túnica, sonhos e ida ao Egito.`,
+      41: `Sonhos do Faraó e ascensão de José no Egito (Miketz).`,
+      44: `Taça de prata e início da aproximação de Judá (Vayigash começa em 44:18).`,
+      45: `Revelação de José aos irmãos: “Eu sou José”.`,
+      49: `Bênçãos poéticas de Jacó às doze tribos (Vayechi).`,
+      50: `Sepultamento de Jacó em Hebron e encerramento de Gênesis no Egito.`
+    };
+
+    /* ==========================================================================
+       2. PERSISTENT APPLICATION STATE (notebookAppApi + safe memory fallback)
+       ========================================================================== */
+    const appState = {
+      libraryMode: `balanced`,
+      selectedLexical: `bereshit`,
+      selectedChapter: 1,
+      selectedParashahId: `bereshit`,
+      arcFilter: `all`,
+      searchQuery: ``,
+      bookmarkedParashot: [`bereshit`, `lech-lecha`, `vayigash`],
+      selectedCommentator: `rashi`,
+      notes: ``,
+      exportPrefs: {
+        translation: true,
+        structure: true,
+        parashot: true,
+        mefarshim: true,
+        midrash: true
+      }
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            libraryMode: appState.libraryMode,
+            selectedChapter: appState.selectedChapter,
+            selectedParashahId: appState.selectedParashahId,
+            bookmarkedParashot: appState.bookmarkedParashot,
+            selectedCommentator: appState.selectedCommentator,
+            notes: appState.notes,
+            exportPrefs: appState.exportPrefs
+          });
+        } catch (err) {
+          /* Safe non-blocking fallback */
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.libraryMode) appState.libraryMode = saved.libraryMode;
+            if (typeof saved.selectedChapter === `number`) appState.selectedChapter = saved.selectedChapter;
+            if (saved.selectedParashahId) appState.selectedParashahId = saved.selectedParashahId;
+            if (Array.isArray(saved.bookmarkedParashot)) appState.bookmarkedParashot = saved.bookmarkedParashot;
+            if (saved.selectedCommentator) appState.selectedCommentator = saved.selectedCommentator;
+            if (typeof saved.notes === `string`) appState.notes = saved.notes;
+            if (saved.exportPrefs && typeof saved.exportPrefs === `object`) {
+              appState.exportPrefs = Object.assign({}, appState.exportPrefs, saved.exportPrefs);
+            }
+          }
+        } catch (err) {
+          /* Safe fallback to defaults */
+        }
+      }
+    }
+
+    /* ==========================================================================
+       3. PROCEDURAL JEWISH LIBRARY BACKDROP (Real Shelves, Sacred Books & Glare)
+       ========================================================================== */
+    function renderLibraryBackdrop() {
+      const canvas = document.getElementById(`library-backdrop-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(window.innerWidth, 960);
+      const h = Math.max(window.innerHeight, 720);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      /* Deep Prussian midnight-warm walnut ambient background */
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, `#0a111f`);
+      bgGrad.addColorStop(0.45, `#101b30`);
+      bgGrad.addColorStop(1, `#070d18`);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      /* Architectural wood bays (3 classic Beit Midrash / library bays) */
+      const bayCount = w > 1100 ? 3 : 2;
+      const marginX = Math.max(24, w * 0.03);
+      const pilasterW = Math.max(22, w * 0.022);
+      const totalBayWidth = w - marginX * 2 - pilasterW * (bayCount + 1);
+      const bayW = totalBayWidth / bayCount;
+
+      /* Book spine color palette (leather navy, oxblood, forest, walnut, parchment) */
+      const spineColors = [
+        `#182848`, `#281a24`, `#172b28`, `#2c221a`, `#1e3054`,
+        `#3a2220`, `#1b263b`, `#2e2618`, `#203647`, `#33212c`
+      ];
+      const spineTitles = [
+        `בראשית`, `רש״י`, `רמב״ן`, `רשב״ם`, `מדרש רבה`,
+        `תלמוד`, `תנ״ך`, `זוהר`, `תוספות`, `משנה`, `חומש`, `ספר יצירה`
+      ];
+
+      /* Deterministic PRNG so shelves remain crisp & stable across resizes */
+      let seed = 4217;
+      function nextRand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      /* Top arched molding shadow */
+      const topCorniceH = 38;
+      const shelfRows = 5;
+      const shelfAreaH = h - topCorniceH - 28;
+      const rowH = shelfAreaH / shelfRows;
+
+      for (let b = 0; b < bayCount; b++) {
+        const bayX = marginX + pilasterW + b * (bayW + pilasterW);
+
+        /* Recessed dark oak backplate inside each bookcase bay */
+        const backGrad = ctx.createLinearGradient(bayX, 0, bayX + bayW, h);
+        backGrad.addColorStop(0, `#0d1524`);
+        backGrad.addColorStop(0.5, `#141f34`);
+        backGrad.addColorStop(1, `#090f1b`);
+        ctx.fillStyle = backGrad;
+        ctx.fillRect(bayX, topCorniceH, bayW, shelfAreaH);
+
+        /* Draw rows of sacred Jewish books */
+        for (let r = 0; r < shelfRows; r++) {
+          const shelfBottom = topCorniceH + (r + 1) * rowH;
+          const shelfThickness = 11;
+          const bookBaseline = shelfBottom - shelfThickness;
+
+          /* Inner shelf recess cast shadow */
+          const recessGrad = ctx.createLinearGradient(0, shelfBottom - rowH, 0, bookBaseline);
+          recessGrad.addColorStop(0, `rgba(4, 7, 14, 0.72)`);
+          recessGrad.addColorStop(0.35, `rgba(10, 17, 30, 0.12)`);
+          recessGrad.addColorStop(1, `rgba(4, 8, 16, 0.35)`);
+          ctx.fillStyle = recessGrad;
+          ctx.fillRect(bayX, shelfBottom - rowH, bayW, rowH - shelfThickness);
+
+          /* Populate shelf with tightly packed Sefarim */
+          let cursorX = bayX + 6;
+          let bookIdx = 0;
+          while (cursorX < bayX + bayW - 24) {
+            const bw = 18 + Math.floor(nextRand() * 20);
+            const maxBookH = rowH - shelfThickness - 14;
+            const bh = Math.max(58, maxBookH * (0.74 + nextRand() * 0.24));
+            const by = bookBaseline - bh;
+            const color = spineColors[Math.floor(nextRand() * spineColors.length)];
+
+            /* Book spine body with cylindrical 3D shading */
+            const spineGrad = ctx.createLinearGradient(cursorX, 0, cursorX + bw, 0);
+            spineGrad.addColorStop(0, `rgba(6, 10, 18, 0.9)`);
+            spineGrad.addColorStop(0.28, color);
+            spineGrad.addColorStop(0.55, color);
+            spineGrad.addColorStop(1, `rgba(5, 8, 15, 0.88)`);
+            ctx.fillStyle = spineGrad;
+            ctx.fillRect(cursorX, by, bw, bh);
+
+            /* Subtle top gilded page edge */
+            ctx.fillStyle = `rgba(223, 194, 138, 0.32)`;
+            ctx.fillRect(cursorX + 2, by - 2, bw - 4, 2);
+
+            /* Embossed gold-leaf horizontal spine bands */
+            ctx.fillStyle = `rgba(223, 170, 91, 0.58)`;
+            ctx.fillRect(cursorX + 2, by + 9, bw - 4, 1.5);
+            ctx.fillRect(cursorX + 2, by + 13, bw - 4, 1);
+            ctx.fillRect(cursorX + 2, bookBaseline - 14, bw - 4, 1.5);
+            ctx.fillRect(cursorX + 2, bookBaseline - 10, bw - 4, 1);
+
+            /* Crisp Hebrew spine label on wider volumes */
+            if (bw >= 24 && bh >= 70) {
+              const title = spineTitles[(bookIdx + b * 3 + r * 5) % spineTitles.length];
+              ctx.save();
+              ctx.translate(cursorX + bw * 0.52, by + bh * 0.5);
+              ctx.rotate(-Math.PI / 2);
+              ctx.fillStyle = `rgba(242, 224, 178, 0.72)`;
+              ctx.font = `600 10px Georgia, serif`;
+              ctx.textAlign = `center`;
+              ctx.textBaseline = `middle`;
+              ctx.fillText(title, 0, 0);
+              ctx.restore();
+            }
+
+            cursorX += bw + 1.5;
+            bookIdx++;
+          }
+
+          /* Polished wooden shelf ledge + brass gallery lip */
+          const woodGrad = ctx.createLinearGradient(0, bookBaseline, 0, shelfBottom);
+          woodGrad.addColorStop(0, `#3e2f26`);
+          woodGrad.addColorStop(0.4, `#271d18`);
+          woodGrad.addColorStop(1, `#120e0c`);
+          ctx.fillStyle = woodGrad;
+          ctx.fillRect(bayX - 2, bookBaseline, bayW + 4, shelfThickness);
+
+          /* Specular top highlight along shelf edge */
+          ctx.fillStyle = `rgba(223, 170, 91, 0.25)`;
+          ctx.fillRect(bayX, bookBaseline, bayW, 1.2);
+        }
+
+        /* Glass cabinet diagonal specular reflection across each bay */
+        const glassReflect = ctx.createLinearGradient(bayX, topCorniceH, bayX + bayW, topCorniceH + shelfAreaH * 0.8);
+        glassReflect.addColorStop(0, `rgba(124, 196, 232, 0.08)`);
+        glassReflect.addColorStop(0.28, `rgba(242, 236, 225, 0.04)`);
+        glassReflect.addColorStop(0.32, `rgba(255, 255, 255, 0.005)`);
+        glassReflect.addColorStop(0.7, `rgba(223, 170, 91, 0.05)`);
+        glassReflect.addColorStop(1, `rgba(10, 16, 29, 0.0)`);
+        ctx.fillStyle = glassReflect;
+        ctx.fillRect(bayX, topCorniceH, bayW, shelfAreaH);
+      }
+
+      /* Fluted wooden pilasters separating the bays */
+      for (let p = 0; p <= bayCount; p++) {
+        const px = marginX + p * (bayW + pilasterW);
+        const pilGrad = ctx.createLinearGradient(px, 0, px + pilasterW, 0);
+        pilGrad.addColorStop(0, `#151218`);
+        pilGrad.addColorStop(0.45, `#2f2622`);
+        pilGrad.addColorStop(1, `#111017`);
+        ctx.fillStyle = pilGrad;
+        ctx.fillRect(px, 0, pilasterW, h);
+
+        /* Warm brass inlay stripe on each pilaster */
+        ctx.fillStyle = `rgba(223, 170, 91, 0.26)`;
+        ctx.fillRect(px + pilasterW * 0.5 - 0.5, topCorniceH, 1, shelfAreaH);
+
+        /* Brass library sconce fixture at upper third */
+        const lampY = h * 0.22;
+        const lampX = px + pilasterW * 0.5;
+        const lampGlow = ctx.createRadialGradient(lampX, lampY, 2, lampX, lampY + 18, Math.max(150, w * 0.19));
+        lampGlow.addColorStop(0, `rgba(255, 224, 168, 0.42)`);
+        lampGlow.addColorStop(0.28, `rgba(223, 170, 91, 0.18)`);
+        lampGlow.addColorStop(0.65, `rgba(124, 196, 232, 0.05)`);
+        lampGlow.addColorStop(1, `rgba(10, 16, 29, 0)`);
+        ctx.fillStyle = lampGlow;
+        ctx.beginPath();
+        ctx.arc(lampX, lampY + 18, Math.max(150, w * 0.19), 0, Math.PI * 2);
+        ctx.fill();
+
+        /* Brass sconce shade */
+        ctx.fillStyle = `#dfaa5b`;
+        ctx.beginPath();
+        ctx.moveTo(lampX - 8, lampY + 6);
+        ctx.lineTo(lampX + 8, lampY + 6);
+        ctx.lineTo(lampX + 5, lampY - 4);
+        ctx.lineTo(lampX - 5, lampY - 4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      /* Top cornice frieze */
+      const corniceGrad = ctx.createLinearGradient(0, 0, 0, topCorniceH);
+      corniceGrad.addColorStop(0, `#0a101d`);
+      corniceGrad.addColorStop(0.7, `#251e1b`);
+      corniceGrad.addColorStop(1, `#111622`);
+      ctx.fillStyle = corniceGrad;
+      ctx.fillRect(0, 0, w, topCorniceH);
+      ctx.fillStyle = `rgba(223, 170, 91, 0.35)`;
+      ctx.fillRect(marginX, topCorniceH - 2, w - marginX * 2, 1.5);
+
+      /* Subtle polished floor / table reflection haze at bottom */
+      const floorSheen = ctx.createLinearGradient(0, h * 0.82, 0, h);
+      floorSheen.addColorStop(0, `rgba(10, 16, 29, 0)`);
+      floorSheen.addColorStop(1, `rgba(124, 196, 232, 0.08)`);
+      ctx.fillStyle = floorSheen;
+      ctx.fillRect(0, h * 0.82, w, h * 0.18);
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE HANDLERS (Hoisted function declarations)
+       ========================================================================== */
+    function setLibraryMode(mode) {
+      appState.libraryMode = mode;
+      document.body.setAttribute(`data-library-mode`, mode);
+
+      [`balanced`, `vivid`, `focus`].forEach(function (m) {
+        const btn = document.getElementById(`mode-` + m);
+        if (btn) btn.classList.toggle(`is-active`, m === mode);
+      });
+      persistState();
+    }
+
+    function selectLexicalTerm(termKey) {
+      const term = LEXICAL_TERMS[termKey];
+      if (!term) return;
+      appState.selectedLexical = termKey;
+
+      [`bereshit`, `bara`, `elohim`, `shamayim`].forEach(function (k) {
+        const btn = document.getElementById(`lex-btn-` + k);
+        const heb = document.getElementById(`heb-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === termKey);
+        if (heb) heb.classList.toggle(`is-active`, k === termKey);
+      });
+
+      const titleEl = document.getElementById(`lex-title`);
+      const bodyEl = document.getElementById(`lex-body`);
+      if (titleEl) titleEl.textContent = term.title;
+      if (bodyEl) bodyEl.textContent = term.body;
+    }
+
+    function findParashahByChapter(chap) {
+      for (let i = 0; i < PARASHOT_DATA.length; i++) {
+        const p = PARASHOT_DATA[i];
+        if (chap >= p.startChap && chap <= p.endChap) {
+          return p;
+        }
+      }
+      return PARASHOT_DATA[0];
+    }
+
+    function getChapterArc(chap) {
+      if (chap <= 11) return `primeva`;
+      if (chap <= 36) return `patriarcas`;
+      return `jose`;
+    }
+
+    function buildChapterMatrix() {
+      const matrix = document.getElementById(`chapter-matrix`);
+      if (!matrix) return;
+      matrix.innerHTML = ``;
+
+      for (let c = 1; c <= 50; c++) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `chapter-cell` + (c === appState.selectedChapter ? ` is-selected` : ``);
+        btn.setAttribute(`data-arc`, getChapterArc(c));
+        btn.setAttribute(`data-chap`, String(c));
+        btn.setAttribute(`aria-label`, `Capítulo ` + c);
+        btn.textContent = String(c);
+        btn.onclick = function () {
+          selectChapter(c);
+        };
+        matrix.appendChild(btn);
+      }
+    }
+
+    function selectChapter(chap) {
+      appState.selectedChapter = chap;
+      const cells = document.querySelectorAll(`.chapter-cell`);
+      cells.forEach(function (cell) {
+        const num = Number(cell.getAttribute(`data-chap`));
+        cell.classList.toggle(`is-selected`, num === chap);
+      });
+
+      const p = findParashahByChapter(chap);
+      const arcLabelEl = document.getElementById(`chap-arc-label`);
+      const badgeEl = document.getElementById(`chap-parashah-badge`);
+      const headEl = document.getElementById(`chap-heading`);
+      const sumEl = document.getElementById(`chap-summary`);
+      const spanEl = document.getElementById(`chap-span-label`);
+
+      if (arcLabelEl) arcLabelEl.textContent = p.arcLabel;
+      if (badgeEl) badgeEl.textContent = `Parashat ` + p.name;
+      if (headEl) headEl.textContent = `Capítulo ` + chap + ` — ` + p.name + ` (` + p.hebrew + `)`;
+      if (sumEl) {
+        sumEl.textContent = CHAPTER_SUMMARIES[chap] ||
+          (`Integra a Parashat ` + p.name + ` (` + p.ref + `): ` + p.summary);
+      }
+      if (spanEl) spanEl.textContent = `Intervalo da Parashah: ` + p.ref;
+
+      persistState();
+    }
+
+    function jumpToParashahFromChapter() {
+      const p = findParashahByChapter(appState.selectedChapter);
+      selectParashah(p.id);
+      const target = document.getElementById(`parashot`);
+      if (target) target.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function setArcFilter(arc) {
+      appState.arcFilter = arc;
+      [`all`, `primeva`, `patriarcas`, `jose`].forEach(function (key) {
+        const btn = document.getElementById(`arc-filter-` + key);
+        if (btn) btn.classList.toggle(`is-active`, key === arc);
+      });
+      renderParashotList();
+    }
+
+    function filterParashot() {
+      const input = document.getElementById(`parashah-search`);
+      appState.searchQuery = input ? input.value.trim().toLowerCase() : ``;
+      renderParashotList();
+    }
+
+    function renderParashotList() {
+      const list = document.getElementById(`parashah-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      const filtered = PARASHOT_DATA.filter(function (p) {
+        const matchesArc = appState.arcFilter === `all` || p.arc === appState.arcFilter;
+        if (!matchesArc) return false;
+        if (!appState.searchQuery) return true;
+        const q = appState.searchQuery;
+        const numQuery = Number(q);
+        const matchesChap = !isNaN(numQuery) && numQuery >= 1 && numQuery <= 50 && numQuery >= p.startChap && numQuery <= p.endChap;
+        return matchesChap ||
+          p.name.toLowerCase().includes(q) ||
+          p.ref.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.arcLabel.toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `observation-well`;
+        empty.style.gridColumn = `1 / -1`;
+        empty.innerHTML = `<div class="coord-label">Nenhuma parashah encontrada</div><p class="muted-prose" style="margin-top: var(--space-xs);">Tente limpar o filtro de busca ou selecionar “Todas (12)”.</p>`;
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(function (p) {
+        const isActive = p.id === appState.selectedParashahId;
+        const isBookmarked = appState.bookmarkedParashot.indexOf(p.id) !== -1;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `parashah-card` + (isActive ? ` is-active` : ``);
+        btn.onclick = function () {
+          selectParashah(p.id);
+        };
+
+        const top = document.createElement(`div`);
+        top.className = `parashah-card-top`;
+        const title = document.createElement(`span`);
+        title.className = `parashah-title`;
+        title.textContent = p.order + `. ` + p.name;
+        const heb = document.createElement(`span`);
+        heb.className = `hebrew-inline`;
+        heb.setAttribute(`lang`, `he`);
+        heb.setAttribute(`dir`, `rtl`);
+        heb.textContent = p.hebrew;
+        top.appendChild(title);
+        top.appendChild(heb);
+
+        const meta = document.createElement(`div`);
+        meta.style.display = `flex`;
+        meta.style.justifyContent = `space-between`;
+        meta.style.alignItems = `center`;
+        meta.style.gap = `var(--space-xs)`;
+
+        const refSpan = document.createElement(`span`);
+        refSpan.className = `coord-label`;
+        refSpan.textContent = p.ref;
+
+        const markSpan = document.createElement(`span`);
+        markSpan.className = `badge` + (isBookmarked ? ` badge-brass` : ``);
+        markSpan.textContent = isBookmarked ? `No resumo` : `Explorar`;
+
+        meta.appendChild(refSpan);
+        meta.appendChild(markSpan);
+
+        btn.appendChild(top);
+        btn.appendChild(meta);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectParashah(id) {
+      let found = PARASHOT_DATA[0];
+      for (let i = 0; i < PARASHOT_DATA.length; i++) {
+        if (PARASHOT_DATA[i].id === id) {
+          found = PARASHOT_DATA[i];
+          break;
+        }
+      }
+      appState.selectedParashahId = found.id;
+
+      const cycleEl = document.getElementById(`dossier-cycle`);
+      const refEl = document.getElementById(`dossier-ref`);
+      const titleEl = document.getElementById(`dossier-title`);
+      const hebEl = document.getElementById(`dossier-hebrew`);
+      const sumEl = document.getElementById(`dossier-summary`);
+      const exEl = document.getElementById(`dossier-exegesis`);
+
+      if (cycleEl) cycleEl.textContent = `Ciclo: ` + found.arcLabel;
+      if (refEl) refEl.textContent = found.ref;
+      if (titleEl) titleEl.textContent = found.order + `. ` + found.name;
+      if (hebEl) hebEl.textContent = found.hebrew;
+      if (sumEl) sumEl.textContent = found.summary;
+      if (exEl) exEl.textContent = found.exegesis;
+
+      updateBookmarkButtonUI();
+      renderParashotList();
+      persistState();
+    }
+
+    function updateBookmarkButtonUI() {
+      const isMarked = appState.bookmarkedParashot.indexOf(appState.selectedParashahId) !== -1;
+      const btn = document.getElementById(`toggle-bookmark-btn`);
+      const label = document.getElementById(`bookmark-btn-label`);
+      const badge = document.getElementById(`selected-count-badge`);
+
+      if (btn) {
+        btn.className = `btn ` + (isMarked ? `btn-primary` : `btn-secondary`);
+      }
+      if (label) {
+        label.textContent = isMarked ? `Incluída no Resumo (Remover)` : `Incluir no Resumo de Estudo`;
+      }
+      if (badge) {
+        const count = appState.bookmarkedParashot.length;
+        badge.textContent = count + (count === 1 ? ` parashah no resumo` : ` parashot no resumo`);
+      }
+    }
+
+    function toggleCurrentParashahBookmark() {
+      const idx = appState.bookmarkedParashot.indexOf(appState.selectedParashahId);
+      if (idx === -1) {
+        appState.bookmarkedParashot.push(appState.selectedParashahId);
+      } else {
+        appState.bookmarkedParashot.splice(idx, 1);
+      }
+      updateBookmarkButtonUI();
+      renderParashotList();
+      persistState();
+    }
+
+    function selectCommentator(key) {
+      const data = COMMENTATORS_DATA[key];
+      if (!data) return;
+      appState.selectedCommentator = key;
+
+      [`rashi`, `ramban`, `rashbam`, `tosafistas`].forEach(function (k) {
+        const btn = document.getElementById(`comm-btn-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+
+      const metaEl = document.getElementById(`comm-detail-meta`);
+      const focusEl = document.getElementById(`comm-detail-focus`);
+      const headEl = document.getElementById(`comm-detail-heading`);
+      const bodyEl = document.getElementById(`comm-detail-body`);
+
+      if (metaEl) metaEl.textContent = data.meta;
+      if (focusEl) focusEl.textContent = data.focus;
+      if (headEl) headEl.textContent = data.heading;
+      if (bodyEl) bodyEl.textContent = data.body;
+
+      persistState();
+    }
+
+    function handleNotesInput(val) {
+      appState.notes = val;
+      persistState();
+    }
+
+    function syncExportPreferences() {
+      const t = document.getElementById(`inc-translation`);
+      const s = document.getElementById(`inc-structure`);
+      const p = document.getElementById(`inc-parashot`);
+      const m = document.getElementById(`inc-mefarshim`);
+      const r = document.getElementById(`inc-midrash`);
+
+      appState.exportPrefs = {
+        translation: t ? t.checked : true,
+        structure: s ? s.checked : true,
+        parashot: p ? p.checked : true,
+        mefarshim: m ? m.checked : true,
+        midrash: r ? r.checked : true
+      };
+      persistState();
+    }
+
+    /* ==========================================================================
+       5. HTML5 BLOB EXPORT (100% Standard Browser & GitHub Pages Compatible)
+       ========================================================================== */
+    function buildSummaryPayload(format) {
+      const prefs = appState.exportPrefs;
+      const marked = PARASHOT_DATA.filter(function (p) {
+        return appState.bookmarkedParashot.indexOf(p.id) !== -1;
+      });
+      const parashotToExport = marked.length > 0 ? marked : PARASHOT_DATA;
+      const dateStr = new Date().toLocaleDateString(`pt-BR`);
+
+      if (format === `html`) {
+        let html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Curso Gilead — Resumo Bereshit</title>`;
+        html += `<style>body{font-family:Georgia,serif;max-width:820px;margin:2rem auto;padding:0 1.25rem;line-height:1.6;color:#111b2e;background:#f8f6f0;}`;
+        html += `h1,h2,h3{color:#0a101d;}blockquote{border-left:4px solid #b57e28;padding:0.75rem 1rem;background:#efe9da;font-size:1.1rem;}</style></head><body>`;
+        html += `<h1>Curso Gilead — Resumo de Estudo: Sefer Bereshit (Gênesis)</h1>`;
+        html += `<p>Gerado em ${dateStr}</p>`;
+
+        if (prefs.translation) {
+          html += `<h2>Tradução Técnica em Destaque (Gênesis 1:1)</h2>`;
+          html += `<p dir="rtl" lang="he" style="font-size:1.35rem;">בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ</p>`;
+          html += `<blockquote>${EXACT_TRANSLATION}</blockquote>`;
+        }
+        if (prefs.structure) {
+          html += `<h2>Estrutura dos 50 Capítulos</h2>`;
+          html += `<p>Bereshit (Gênesis) é o único livro da Torá composto quase inteiramente por narrativas, contendo apenas três leis explícitas. Divide-se em História Primeva (Gn 1–11), Ciclo dos Patriarcas e Matriarcas (Gn 12–36) e Ciclo de José no Egito (Gn 37–50).</p>`;
+        }
+        if (prefs.parashot) {
+          html += `<h2>Parashot Semanais (${marked.length > 0 ? `Selecionadas` : `Todas as 12`})</h2><ul>`;
+          parashotToExport.forEach(function (p) {
+            html += `<li><strong>${p.order}. ${p.name} (${p.hebrew}) — ${p.ref}</strong>: ${p.summary} <em>(${p.exegesis})</em></li>`;
+          });
+          html += `</ul>`;
+        }
+        if (prefs.mefarshim) {
+          html += `<h2>Exegese Clássica (Mefarshim)</h2><ul>`;
+          html += `<li><strong>Rashi (1040–1105, França):</strong> ${COMMENTATORS_DATA.rashi.body}</li>`;
+          html += `<li><strong>Ramban (1194–1270, Espanha):</strong> ${COMMENTATORS_DATA.ramban.body}</li>`;
+          html += `<li><strong>Rashbam (Séc. XII, França):</strong> ${COMMENTATORS_DATA.rashbam.body}</li>`;
+          html += `<li><strong>Tosafistas (Da'at Zekenim):</strong> ${COMMENTATORS_DATA.tosafistas.body}</li>`;
+          html += `</ul>`;
+        }
+        if (prefs.midrash) {
+          html += `<h2>Midrash Bereshit Rabbah (c. 400 EC)</h2>`;
+          html += `<p>Compilado na Terra de Israel em hebraico com elementos de aramaico e grego. Destaques: GnR 1:1 (reshit = Torá em Provérbios 8:22), GnR 39:11 (aliança com Abraão) e GnR 45:7 (orações das matriarcas).</p>`;
+        }
+        if (appState.notes.trim()) {
+          html += `<h2>Anotações Pessoais</h2><p>${appState.notes.replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/\n/g, `<br>`)}</p>`;
+        }
+        html += `</body></html>`;
+        return html;
+      }
+
+      const isMd = format === `md`;
+      const h1 = isMd ? `# ` : ``;
+      const h2 = isMd ? `## ` : `\n--- `;
+      const bullet = isMd ? `- ` : `* `;
+      const lines = [];
+
+      lines.push(h1 + `CURSO GILEAD — RESUMO DE ESTUDO: LIVRO DE GÊNESIS (BERESHIT)`);
+      lines.push(`Gerado em: ` + dateStr);
+      lines.push(``);
+
+      if (prefs.translation) {
+        lines.push(h2 + `TRADUÇÃO TÉCNICA DE BERESHIT (GÊNESIS 1:1)` + (isMd ? `` : ` ---`));
+        lines.push(`Hebraico: בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ`);
+        lines.push(EXACT_TRANSLATION);
+        lines.push(``);
+      }
+
+      if (prefs.structure) {
+        lines.push(h2 + `ESTRUTURA DOS 50 CAPÍTULOS` + (isMd ? `` : ` ---`));
+        lines.push(`Livro quase inteiramente narrativo (apenas 3 leis explícitas - Sefaria):`);
+        lines.push(bullet + `História Primeva (Gn 1–11): Criação, Jardim do Éden, Dilúvio, Arco-íris e Torre de Babel.`);
+        lines.push(bullet + `Ciclo dos Patriarcas e Matriarcas (Gn 12–36): Abraão e Sara, Isaac e Rebeca, Jacó, Lia e Raquel.`);
+        lines.push(bullet + `Ciclo de José no Egito (Gn 37–50): José, aproximação de Judá, bênçãos de Jacó e encerramento no Egito.`);
+        lines.push(``);
+      }
+
+      if (prefs.parashot) {
+        lines.push(h2 + `PARASHOT SEMANAIS (` + (marked.length > 0 ? `SELECIONADAS` : `12 PORÇÕES`) + `)` + (isMd ? `` : ` ---`));
+        parashotToExport.forEach(function (p) {
+          lines.push(bullet + p.order + `. ` + p.name + ` (` + p.hebrew + `) [` + p.ref + `]: ` + p.summary);
+          lines.push(`   Exegese: ` + p.exegesis);
+        });
+        lines.push(``);
+      }
+
+      if (prefs.mefarshim) {
+        lines.push(h2 + `COMENTARISTAS CLÁSSICOS (MEFARSHIM)` + (isMd ? `` : ` ---`));
+        lines.push(bullet + `Rashi (1040–1105, França): ` + COMMENTATORS_DATA.rashi.body);
+        lines.push(bullet + `Ramban (1194–1270, Espanha): ` + COMMENTATORS_DATA.ramban.body);
+        lines.push(bullet + `Rashbam (Séc. XII, França): ` + COMMENTATORS_DATA.rashbam.body);
+        lines.push(bullet + `Tosafistas (Da'at Zekenim): ` + COMMENTATORS_DATA.tosafistas.body);
+        lines.push(``);
+      }
+
+      if (prefs.midrash) {
+        lines.push(h2 + `MIDRASH BERESHIT RABBAH (c. 400 EC)` + (isMd ? `` : ` ---`));
+        lines.push(bullet + `GnR 1:1 — Identificação de reshit com a Torá (Provérbios 8:22).`);
+        lines.push(bullet + `GnR 39:11 — Diálogo sobre a aliança com Abraão.`);
+        lines.push(bullet + `GnR 45:7 — Esterilidade das matriarcas como desejo divino pelas suas orações.`);
+        lines.push(``);
+      }
+
+      if (appState.notes.trim()) {
+        lines.push(h2 + `ANOTAÇÕES PESSOAIS DO ESTUDANTE` + (isMd ? `` : ` ---`));
+        lines.push(appState.notes.trim());
+        lines.push(``);
+      }
+
+      return lines.join(`\n`);
+    }
+
+    function setExportStatus(message, statusType) {
+      const banner = document.getElementById(`export-status`);
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove(`is-success`, `is-error`);
+      if (statusType === `success`) banner.classList.add(`is-success`);
+      if (statusType === `error`) banner.classList.add(`is-error`);
+    }
+
+    function downloadStudySummary(format) {
+      syncExportPreferences();
+      const content = buildSummaryPayload(format);
+      let mime = `text/plain;charset=utf-8`;
+      let ext = `txt`;
+      if (format === `md`) {
+        mime = `text/markdown;charset=utf-8`;
+        ext = `md`;
+      } else if (format === `html`) {
+        mime = `text/html;charset=utf-8`;
+        ext = `html`;
+      }
+
+      const filename = `curso-gilead-bereshit-resumo.` + ext;
+
+      try {
+        /* Standard HTML5 Blob + <a download> mechanism for standard browsers & GitHub Pages */
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        link.style.display = `none`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1200);
+
+        setExportStatus(`Download iniciado: ` + filename + ` (` + blob.size + ` bytes).`, `success`);
+      } catch (err) {
+        setExportStatus(`Não foi possível gerar o download automaticamente. Use “Copiar Texto” abaixo.`, `error`);
+      }
+    }
+
+    function copyStudySummary() {
+      syncExportPreferences();
+      const content = buildSummaryPayload(`txt`);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(content).then(function () {
+          setExportStatus(`Resumo completo copiado para a área de transferência.`, `success`);
+        }).catch(function () {
+          setExportStatus(`Permissão de área de transferência indisponível; utilize um dos botões de download acima.`, `error`);
+        });
+      } else {
+        setExportStatus(`Área de transferência indisponível neste navegador; utilize os botões de download (.txt, .md ou .html).`, `error`);
+      }
+    }
+
+    /* ==========================================================================
+       6. SCROLL REVEAL & INITIALIZATION
+       ========================================================================== */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (s) { s.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      renderLibraryBackdrop();
+      window.addEventListener(`resize`, renderLibraryBackdrop);
+
+      setLibraryMode(appState.libraryMode);
+      buildChapterMatrix();
+      selectChapter(appState.selectedChapter);
+      selectLexicalTerm(appState.selectedLexical);
+      selectParashah(appState.selectedParashahId);
+      selectCommentator(appState.selectedCommentator);
+
+      const notesEl = document.getElementById(`student-notes`);
+      if (notesEl) notesEl.value = appState.notes;
+
+      const t = document.getElementById(`inc-translation`);
+      const s = document.getElementById(`inc-structure`);
+      const p = document.getElementById(`inc-parashot`);
+      const m = document.getElementById(`inc-mefarshim`);
+      const r = document.getElementById(`inc-midrash`);
+      if (t) t.checked = appState.exportPrefs.translation;
+      if (s) s.checked = appState.exportPrefs.structure;
+      if (p) p.checked = appState.exportPrefs.parashot;
+      if (m) m.checked = appState.exportPrefs.mefarshim;
+      if (r) r.checked = appState.exportPrefs.midrash;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
